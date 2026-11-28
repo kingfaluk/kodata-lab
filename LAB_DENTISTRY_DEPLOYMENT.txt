@@ -1,0 +1,14 @@
+KODATA LAB / DENTISTRY UPDATE AND BACKUP
+=========================================
+
+Cloud update folder: your update host (UPDATE_URL in updater.py).
+Upload KODATA_LAB_Setup_<version>.exe and latest.json after each release.
+The updater checks after login and writes diagnostics to updater.log.
+
+Change only version.py before building a release.
+
+Daily SQLite backups are enabled by default and stored in the backups folder.
+When the app was closed at the scheduled time, it backs up on the next startup.
+
+Lab and Dentistry use the same database and application. Choose the product
+identity in Settings; Lab-only screens are hidden in Dentistry mode.

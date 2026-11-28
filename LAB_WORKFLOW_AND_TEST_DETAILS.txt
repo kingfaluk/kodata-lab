@@ -1,0 +1,348 @@
+KODATA LABORATORY WORKFLOW AND TEST DETAILS
+===========================================
+
+Document purpose
+----------------
+This document explains how laboratory work should move from patient registration
+and test ordering through cashier payment, specimen collection, testing, result
+entry, verification, reporting, and inventory consumption. It also lists the
+58 tests currently supplied in the laboratory database.
+
+
+1. STAFF RESPONSIBILITIES
+-------------------------
+
+Reception / Order Desk
+- Register or find the patient.
+- Create the laboratory order.
+- Select the requested tests and confirm their prices.
+- Direct the patient to the cashier and then specimen collection.
+
+Cashier
+- Find the patient's order in Payments & Billing.
+- Confirm the order total, previous payments, and outstanding balance.
+- Receive full or partial payment using the correct payment method.
+- Record any transaction/reference number and print the receipt.
+- Never apply more than the outstanding balance; return excess as change.
+
+Sample Collector / Phlebotomist
+- Confirm the patient using at least two identifiers.
+- Confirm the ordered tests and required specimen/container.
+- Label the sample and record its collection details.
+- Reject and recollect unsuitable samples when necessary.
+
+Laboratory Technician
+- Confirm that the correct specimen was received.
+- Perform the ordered tests and quality-control procedures.
+- Enter every component result, unit, remarks, and abnormal flags.
+- Save unfinished work as a draft.
+
+Reviewer / Laboratory In-Charge
+- Review patient identification, sample, results, flags, and remarks.
+- Correct or return questionable results.
+- Approve/release the final report.
+
+Store / Inventory Officer
+- Receive stock and record batch, expiry date, unit cost, and quantity.
+- Set reorder levels and test consumption defaults.
+- Investigate low stock, expired stock, damage, and stock discrepancies.
+
+
+2. RECOMMENDED END-TO-END WORKFLOW
+----------------------------------
+
+Step 1: Register the patient
+- Search first to avoid creating a duplicate patient.
+- Confirm name, patient number, sex, age/date of birth, phone, and address.
+
+Step 2: Create the test order
+- Open Test Orders and select the patient.
+- Select one or more laboratory tests.
+- The system calculates the total from the current test prices.
+- A result-entry row is created for every component of every selected test.
+- Recommended initial status: ORDERED / AWAITING PAYMENT.
+
+Step 3: Receive payment
+- The cashier opens Payments & Billing and selects the order.
+- The screen shows total cost, amount already paid, and balance.
+- Enter the amount tendered and select Cash, Mobile Money, Card, Bank, etc.
+- If payment is smaller than the balance, status is PARTIAL.
+- If the balance becomes zero, status is PAID.
+- Print a receipt and keep the payment in the order's payment history.
+- Testing should normally require full payment or authorized credit/waiver.
+
+Step 4: Collect and receive the specimen
+- Confirm the test's sample type and correct container.
+- Label with patient name/number, order number, collection date, and time.
+- Record collector, collection time, specimen condition, and received time.
+- Recommended status: SAMPLE COLLECTED, then SAMPLE RECEIVED.
+- If rejected, record the reason (wrong tube, haemolysed, clotted, leaking,
+  insufficient volume, wrong label, delayed transport, etc.) and recollect.
+
+Step 5: Perform the test
+- Confirm analyser/reagent quality control before processing patient samples.
+- Use the correct method, reagent lot, and calibrated equipment.
+- Recommended status: IN PROCESS.
+
+Step 6: Enter results
+- Open Results and select the order.
+- Enter a value for each component displayed by the system.
+- Numeric results are compared with configured reference minimum/maximum values.
+- The system marks numeric results Low, Normal, or High where ranges exist.
+- Qualitative results should use clear terms such as Positive, Negative,
+  Reactive, Non-reactive, Seen, or Not Seen.
+- Add remarks where interpretation or morphology is required.
+- Save Draft if the results are incomplete; do not release an incomplete report.
+
+Step 7: Review and complete
+- Confirm all mandatory values are present.
+- Check critical/implausible results, units, reference ranges, and patient details.
+- Mark the order Completed only after review.
+- Completion saves results and deducts configured consumables once per order.
+- Generate/print the laboratory report after approval.
+
+Step 8: Inventory and audit
+- Each test can be linked to consumables and a standard quantity used per test.
+- On completion, the actual quantities are deducted from stock.
+- Store order number, quantity, unit cost at use, date/time, and staff member.
+- Do not deduct a second time when reopening an already completed order.
+- Low-stock and near-expiry items should be reported for replenishment/action.
+
+
+3. STATUS DEFINITIONS
+---------------------
+
+Recommended operational statuses
+- Ordered/Awaiting Payment: order exists but payment/authorization is pending.
+- Paid/Authorized: testing may proceed.
+- Sample Collected: specimen taken from the patient.
+- Sample Received: laboratory accepted the specimen.
+- In Process: testing is underway.
+- Results Entered: technician has entered all results.
+- Verified: authorized reviewer approved the results.
+- Released/Completed: final report is available.
+- Cancelled: order was cancelled with a reason.
+- Sample Rejected: specimen was unsuitable; reason and recollection are required.
+
+Current software statuses
+- Pending: new order or results still outstanding.
+- Collected: currently used after results are saved as a draft/all values entered.
+- Completed: results finalized and inventory deducted.
+- Cancelled: order cancelled.
+
+Important current-system notes
+- The present software does not block result entry for an unpaid order.
+- It does not yet have a complete specimen accession/rejection record.
+- The current meaning of Collected does not reliably mean physical collection.
+- Inventory usage is saved on completion, but every deduction should also appear
+  consistently in the central inventory movement history.
+
+
+4. RESULT ENTRY EXAMPLE: CBC 5-PART
+-----------------------------------
+
+Test: Complete Blood Count - 5-Part Differential (CBC)
+Price: UGX 25,000
+Sample: Whole Blood (EDTA)
+
+Example values entered by the technician:
+- Haemoglobin (HB): 13.5 g/dL
+- White Blood Cells (WBC): 7.2 x10^3/uL
+- Red Blood Cells (RBC): 4.8 x10^6/uL
+- Platelets (PLT): 250 x10^3/uL
+- Haematocrit (HCT): 42%
+- Mean Cell Volume (MCV): 88 fL
+- Mean Cell Haemoglobin (MCH): 29 pg
+- MCHC: 34 g/dL
+- Neutrophils: 55%
+- Lymphocytes: 35%
+- Monocytes: 6%
+- Eosinophils: 3%
+- Basophils: 1%
+
+The system compares each numeric result with its configured range and displays
+Low, Normal, or High. On completion, linked items such as an EDTA tube and CBC
+reagent quantity are deducted from inventory.
+
+
+5. CURRENT TEST CATALOGUE
+-------------------------
+
+Prices below are the current database defaults in Uganda shillings (UGX). They
+can be changed from Catalogue & Inventory. Reference ranges must be reviewed by
+the laboratory because appropriate ranges may vary by method, age, sex, and site.
+
+HAEMATOLOGY
+1. Complete Blood Count - 3-Part Differential
+   Sample: Whole Blood (EDTA) | Price: UGX 18,000
+2. Complete Blood Count - 5-Part Differential (CBC)
+   Sample: Whole Blood (EDTA) | Price: UGX 25,000
+3. Complete Blood Count - Extended (5-Part + RDW & Platelet Indices)
+   Sample: Whole Blood (EDTA) | Price: UGX 35,000
+4. Erythrocyte Sedimentation Rate (ESR)
+   Sample: Whole Blood (EDTA) | Price: UGX 10,000
+5. Peripheral Blood Film (PBF)
+   Sample: Whole Blood (EDTA) | Price: UGX 15,000
+6. Malaria Rapid Diagnostic Test (RDT)
+   Sample: Whole Blood (EDTA or Capillary) | Price: UGX 8,000
+7. Malaria Blood Smear - Microscopy
+   Sample: Whole Blood (Capillary / EDTA) | Price: UGX 12,000
+8. Blood Group & Rhesus Factor
+   Sample: Whole Blood (EDTA or Plain) | Price: UGX 10,000
+9. Coagulation Profile (PT / APTT)
+   Sample: Whole Blood (Citrate - Blue Top) | Price: UGX 30,000
+10. Sickle Cell Screening (Sickling Test)
+    Sample: Whole Blood (EDTA) | Price: UGX 10,000
+11. Haemoglobin Electrophoresis
+    Sample: Whole Blood (EDTA) | Price: UGX 40,000
+12. G6PD Deficiency Screening
+    Sample: Whole Blood (EDTA) | Price: UGX 20,000
+
+CLINICAL CHEMISTRY
+13. Random Blood Sugar (RBS)
+    Sample: Fluoride whole blood or serum | Price: UGX 8,000
+14. Fasting Blood Sugar (FBS)
+    Sample: Fluoride whole blood or serum | Price: UGX 8,000
+15. HbA1c (Glycated Haemoglobin)
+    Sample: Whole Blood (EDTA) | Price: UGX 45,000
+16. Lipid Profile
+    Sample: Serum, 10-12 hour fast | Price: UGX 35,000
+17. Liver Function Tests (LFTs)
+    Sample: Serum | Price: UGX 50,000
+18. Renal Function Tests (RFTs)
+    Sample: Serum | Price: UGX 40,000
+19. Basic Metabolic Panel (BMP)
+    Sample: Serum | Price: UGX 35,000
+20. Comprehensive Metabolic Panel (CMP)
+    Sample: Serum | Price: UGX 65,000
+21. Thyroid Function Tests - Standard (TSH + FT3 + FT4)
+    Sample: Serum | Price: UGX 60,000
+22. Electrolytes
+    Sample: Serum | Price: UGX 30,000
+23. Cardiac Enzymes
+    Sample: Serum (urgent) | Price: UGX 70,000
+24. C-Reactive Protein (CRP)
+    Sample: Serum | Price: UGX 20,000
+25. Vitamin D (25-OH)
+    Sample: Serum | Price: UGX 70,000
+26. Iron Studies
+    Sample: Fasting serum | Price: UGX 40,000
+27. Amylase & Lipase
+    Sample: Serum | Price: UGX 30,000
+
+URINALYSIS
+28. Urinalysis - Dipstick (Macroscopic Only)
+    Sample: Midstream clean-catch urine | Price: UGX 5,000
+29. Urinalysis - Full (Dipstick + Microscopy)
+    Sample: Midstream clean-catch urine | Price: UGX 10,000
+30. Urine Pregnancy Test (UPT)
+    Sample: First-morning midstream urine | Price: UGX 8,000
+
+SEROLOGY
+31. HIV Rapid Test (1 & 2)
+    Sample: Capillary/venous whole blood or serum | Price: UGX 10,000
+32. Hepatitis B Surface Antigen (HBsAg) - Screening
+    Sample: Serum | Price: UGX 15,000
+33. Hepatitis B Full Profile
+    Sample: Serum | Price: UGX 70,000
+34. Hepatitis C Antibody (Anti-HCV)
+    Sample: Serum | Price: UGX 20,000
+35. VDRL / Syphilis Rapid Test
+    Sample: Serum | Price: UGX 12,000
+36. Widal Test (Typhoid / Enteric Fever)
+    Sample: Serum | Price: UGX 15,000
+37. Rheumatoid Factor (RF)
+    Sample: Serum | Price: UGX 20,000
+38. PSA (Prostate Specific Antigen)
+    Sample: Serum | Price: UGX 50,000
+39. Beta-hCG (Serum Pregnancy Test)
+    Sample: Serum | Price: UGX 35,000
+40. Dengue NS1 + IgM / IgG Combo
+    Sample: Serum | Price: UGX 30,000
+
+MICROBIOLOGY
+41. Urine Culture & Sensitivity (C&S)
+    Sample: Midstream urine in sterile container | Price: UGX 30,000
+42. Stool Microscopy & Culture
+    Sample: Fresh stool in sterile container | Price: UGX 20,000
+43. AFB Smear - Sputum (TB Screening)
+    Sample: Early-morning sputum | Price: UGX 15,000
+44. H. pylori Antigen Test (Stool)
+    Sample: Fresh stool | Price: UGX 25,000
+45. Semen Analysis - Basic (Macroscopic + Count)
+    Sample: Semen after 2-7 days abstinence | Price: UGX 30,000
+46. CSF Analysis (Cerebrospinal Fluid)
+    Sample: CSF in three labelled tubes | Price: UGX 35,000
+47. COVID-19 Antigen Rapid Test
+    Sample: Nasopharyngeal/oropharyngeal swab | Price: UGX 15,000
+48. Influenza A & B Rapid Test
+    Sample: Nasopharyngeal swab | Price: UGX 25,000
+
+IMMUNOLOGY
+49. CD4 Count
+    Sample: Whole Blood (EDTA) | Price: UGX 35,000
+50. CD4 / CD8 Ratio
+    Sample: Whole Blood (EDTA) | Price: UGX 50,000
+51. HIV Viral Load
+    Sample: EDTA plasma | Price: UGX 120,000
+
+ENDOCRINOLOGY
+52. Hormonal Profile - Reproductive
+    Sample: Early-morning serum; cycle timing may apply | Price: UGX 80,000
+53. Cortisol (AM)
+    Sample: Serum collected at 8:00-9:00 AM | Price: UGX 55,000
+
+TUMOUR MARKERS
+54. Alpha-Fetoprotein (AFP)
+    Sample: Serum | Price: UGX 85,000
+55. Carcinoembryonic Antigen (CEA)
+    Sample: Serum | Price: UGX 90,000
+56. CA-125 (Cancer Antigen 125)
+    Sample: Serum | Price: UGX 90,000
+
+TOXICOLOGY
+57. Urine Drug Screen (Multi-Panel)
+    Sample: Random urine | Price: UGX 50,000
+58. Blood Alcohol Level (BAC)
+    Sample: Fluoride/oxalate whole blood or serum | Price: UGX 25,000
+
+
+6. CURRENT INVENTORY CATALOGUE
+------------------------------
+
+- CBC Reagent Pack (3-Part) - vials
+- CRP Latex Test Kit - vials
+- Citrate Blue-Top Tubes - pieces
+- EDTA Vacutainer Tubes (Purple) - pieces
+- ESR Tubes (Westergren) - pieces
+- Fluoride Grey-Top Tubes - pieces
+- Gloves (Nitrile, Medium) - boxes
+- HBsAg Rapid Test Kit - pieces
+- HIV Rapid Test Kit (Determine) - pieces
+- HbA1c Reagent Cartridge - pieces
+- Immersion Oil - bottles
+- Lancets (Safety) - pieces
+- Liquid Quality Control Serum - vials
+- Malaria RDT Kit - pieces
+- Microscope Slides (Plain) - boxes
+- Plain Red-Top Vacutainer Tubes - pieces
+- Sterile Urine Cup (60 mL) - pieces
+- Stool Container (Wide Mouth) - pieces
+- Urine Dipstick Strips (10 parameter) - boxes
+- Widal Test Antigen Kit - vials
+
+
+7. REQUIRED AUDIT RECORDS
+-------------------------
+
+Every order should retain:
+- Patient and order identifiers
+- Tests ordered, prices, discounts, and total
+- Payment amount, method, reference, balance, cashier, and date/time
+- Sample type, sample/accession number, collector, collection/receipt time
+- Rejection reason and recollection history when applicable
+- Result values, units, ranges, flags, remarks, technician, and entry time
+- Reviewer, verification/release time, and amendment history
+- Inventory item, quantity used, batch/lot, unit cost, and staff member
+
+End of document.

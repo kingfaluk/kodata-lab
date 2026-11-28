@@ -1,0 +1,7 @@
+{
+  "db_type": "sqlite",
+  "db_path": "lab_saas.db",
+  "api_url": "https://license.example.com/api",
+  "license_key": "",
+  "product": "lab"
+}

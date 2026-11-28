@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+
+# Build output / installers
+build/
+dist/
+Output/
+
+# Local data — never commit (patient data, licenses, backups)
+*.db
+backups/
+receipts/
+
+# Secrets / machine-specific config
+default_logins.txt
+config.json
+backup_settings.json
+data/ui_prefs.json
+
+# Logs
+*.log
+database/seed_credentials.py
+FIRST_LOGIN.txt
